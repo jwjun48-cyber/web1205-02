@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마운자로(Mounjaro) 임상 효과·시장 분석 및 안전 관리 인터랙티브 발표자료</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Motifs (DESIGN.md Gradient Spheres & Hollow Rings) -->
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="sphere sphere-1" data-parallax="0.03"></div>
+    <div class="sphere sphere-2" data-parallax="-0.04"></div>
+    <div class="sphere sphere-3" data-parallax="0.02"></div>
+    <div class="hollow-ring ring-1"></div>
+    <div class="hollow-ring ring-2"></div>
+  </div>
+
+  <!-- Top Sticky Navigation -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#top" class="brand">
+        <span class="brand-badge">M</span>
+        <span>마운자로 시각화 브리핑</span>
+      </a>
+      <nav class="nav-links" aria-label="섹션 내비게이션">
+        <a href="#video-section">모션그래픽</a>
+        <a href="#mechanism">작용 기전</a>
+        <a href="#market">시장·비교</a>
+        <a href="#titration">증량 프로토콜</a>
+        <a href="#safety">부작용·관리</a>
+        <a href="#screening">금기·응급</a>
+        <a href="survey.html">투약 자가 설문</a>
+      </nav>
+      <div class="nav-actions">
+        <button type="button" class="btn btn-glass btn-sm" id="openPdfModalBtn">PDF 미리보기</button>
+        <a href="assets/마운자로_통합요약_시각화_발표자료.pdf" download="마운자로_통합요약_시각화_발표자료.pdf" class="btn btn-orange btn-sm">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          발표자료 PDF
+        </a>
+      </div>
+    </div>
+    <div class="scroll-progress" id="scrollProgress"></div>
+  </header>
+
+  <main class="container" id="top">
+    <!-- Archetype 1: Hero Cover -->
+    <section class="hero reveal">
+      <div class="hero-bg-word" aria-hidden="true">MOUNJARO</div>
+      <div class="hero-sphere-tr" aria-hidden="true"></div>
+      <div class="hero-ring-bl" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <div class="meta-pill">GLP-1 / GIP 이중 수용체 작용제 · 통합 시각화 브리핑</div>
+        <h1 class="hero-title">
+          마운자로(Mounjaro) <span>임상 효과·시장 분석</span><br />및 안전 관리 가이드
+        </h1>
+        <p class="hero-subtitle">
+          시각화 발표자료 PDF 핵심 인포그래픽과 모션그래픽 영상을 한눈에 탐색하고,<br />
+          투여 단계별 프로토콜과 맞춤형 안전 관리 수치를 직접 확인하세요.
+        </p>
+        <div class="hero-cta-group">
+          <a href="assets/마운자로_통합요약_시각화_발표자료.pdf" download="마운자로_통합요약_시각화_발표자료.pdf" class="btn btn-orange">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            시각화 발표자료 PDF 다운로드
+          </a>
+          <a href="#video-section" class="btn btn-glass">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            모션그래픽 영상 재생
+          </a>
+          <a href="survey.html" class="btn btn-glass">
+            투약 필요 여부 설문조사
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-kpis">
+        <div class="hero-kpi-item">
+          <div class="kpi-num" data-count="22.5" data-suffix="%">22.5%</div>
+          <div class="kpi-label">72주 평균 체중 감량률 (최고 용량)</div>
+        </div>
+        <div class="hero-kpi-item">
+          <div class="kpi-num" data-count="78" data-suffix="%">78%</div>
+          <div class="kpi-label">국내 주사형 비만치료제 점유율</div>
+        </div>
+        <div class="hero-kpi-item">
+          <div class="kpi-num dark" data-count="5400" data-suffix="억+">5,400억+</div>
+          <div class="kpi-label">출시 8개월 국내 누적 매출</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archetype 2: Contents 4-Column Pill Badges -->
+    <section class="contents-grid reveal" aria-label="발표 목차">
+      <a href="#mechanism" class="content-pill-card">
+        <span class="alpha-badge">A</span>
+        <h3>약리 작용 &amp; 임상 이점</h3>
+        <p>세계 최초 GLP-1 + GIP 이중 작용 기전과 3대 대사 지표 개선 효과</p>
+      </a>
+      <a href="#market" class="content-pill-card">
+        <span class="alpha-badge">B</span>
+        <h3>시장 파급력 &amp; 위고비 비교</h3>
+        <p>점유율 78% 배경, 경쟁 약제 제원 비교 및 국내 처방 현장의 명과 암</p>
+      </a>
+      <a href="#titration" class="content-pill-card">
+        <span class="alpha-badge">C</span>
+        <h3>4주 단계적 증량 &amp; 부작용</h3>
+        <p>2.5mg~15mg 투여 프로토콜, SURMOUNT-1 위장관 반응 및 근손실 예방</p>
+      </a>
+      <a href="#screening" class="content-pill-card">
+        <span class="alpha-badge">D</span>
+        <h3>금기·응급 신호 &amp; 안전 수칙</h3>
+        <p>절대 금기 체크리스트, 즉시 내원 응급 증상 및 병용 주의사항</p>
+      </a>
+    </section>
+
+    <!-- Motion Graphic Video Player Section -->
+    <section class="section reveal" id="video-section">
+      <div class="section-header">
+        <div>
+          <div class="section-badge-row">
+            <span class="section-icon-badge">▶</span>
+            <span class="section-kicker">Motion Graphic Briefing</span>
+          </div>
+          <h2 class="section-title">마운자로 DESIGN 모션그래픽</h2>
+        </div>
+        <p class="section-desc">핵심 임상 데이터와 시장 현황을 시각적 모션그래픽으로 빠르게 확인하세요.</p>
+      </div>
+
+      <div class="video-layout">
+        <div class="video-frame">
+          <video id="motionVideo" controls preload="metadata" playsinline>
+            <source src="assets/마운자로_DESIGN_모션그래픽.mp4" type="video/mp4" />
+            브라우저가 HTML5 비디오 재생을 지원하지 않습니다.
+          </video>
+        </div>
+        <div class="frosted-card video-side-panel">
+          <div>
+            <div class="meta-pill" style="margin-bottom: 12px;">MP4 고화질 브리핑 영상</div>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 10px;">영상 재생 컨트롤 &amp; 요약</h3>
+            <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 16px;">
+              현재 폴더의 <code>마운자로_DESIGN_모션그래픽.mp4</code>가 연동되어 있습니다. 아래 컨트롤로 재생 속도 및 음소거를 간편하게 조절할 수 있습니다.
+            </p>
+            <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-primary); margin-bottom: 6px;">재생 제어</div>
+            <div class="video-controls-custom">
+              <button type="button" class="chip-btn" id="togglePlayBtn">재생 / 일시정지</button>
+              <button type="button" class="chip-btn" id="toggleMuteBtn">음소거 전환</button>
+              <button type="button" class="chip-btn" id="restartVideoBtn">처음부터</button>
+            </div>
+            <div style="font-size: 0.84rem; font-weight: 700; color: var(--text-primary); margin: 16px 0 6px;">재생 배속</div>
+            <div class="video-controls-custom" id="speedControls">
+              <button type="button" class="chip-btn" data-speed="0.75">0.75x</button>
+              <button type="button" class="chip-btn active" data-speed="1">1.0x</button>
+              <button type="button" class="chip-btn" data-speed="1.25">1.25x</button>
+              <button type="button" class="chip-btn" data-speed="1.5">1.5x</button>
+            </div>
+          </div>
+          <div style="padding-top: 14px; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; align-items: center; gap: 10px;">
+            <span style="font-size: 0.82rem; color: var(--text-muted); font-weight: 600;">발표자료 원본과 함께 보기</span>
+            <a href="assets/마운자로_통합요약_시각화_발표자료.pdf" download="마운자로_통합요약_시각화_발표자료.pdf" class="btn btn-glass btn-sm">PDF 받기</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01: Dual Mechanism (Archetype 3) -->
+    <section class="section reveal" id="mechanism">
+      <div class="section-header">
+        <div>
+          <div class="section-badge-row">
+            <span class="section-icon-badge">01</span>
+            <span class="section-kicker">Pharmacological Mechanism</span>
+          </div>
+          <h2 class="section-title">세계 최초 GLP-1 · GIP 이중 수용체 작용제</h2>
+        </div>
+        <p class="section-desc">단일 작용제 대비 두 가지 인크레틴 경로를 동시에 자극해 식욕 억제와 대사 개선 시너지를 극대화합니다.</p>
+      </div>
+
+      <div class="split-showcase">
+        <div class="orange-feature-panel">
+          <div>
+            <div style="font-size: 0.85rem; font-weight: 700; opacity: 0.9; margin-bottom: 8px;">CORE INGREDIENT</div>
+            <h3 style="font-size: 1.75rem; font-weight: 900; line-height: 1.25; margin-bottom: 14px;">터제파타이드<br />(Tirzepatide)</h3>
+            <p style="font-size: 0.95rem; opacity: 0.94;">
+              GLP-1의 중추 포만감 유도와 GIP의 인슐린 분비 촉진·지방 대사 조절이 결합된 차세대 대사·비만 치료 기전입니다.
+            </p>
+          </div>
+          <div style="margin-top: 28px; font-size: 0.86rem; font-weight: 700; background: rgba(255,255,255,0.18); padding: 12px 16px; border-radius: 12px;">
+            주 1회 피하 주사 · 2.5mg ~ 15mg 단계적 투여
+          </div>
+          <div class="bg-alpha" aria-hidden="true">A</div>
+        </div>
+
+        <div class="frosted-card">
+          <div class="mech-tabs" role="tablist">
+            <button type="button" class="mech-tab-btn active" data-mech="glp1">GLP-1 수용체 자극</button>
+            <button type="button" class="mech-tab-btn" data-mech="gip">GIP 수용체 동시 활성화</button>
+            <button type="button" class="mech-tab-btn" data-mech="synergy">이중 시너지 효과</button>
+          </div>
+
+          <div class="mech-detail-box" id="mechDetailBox">
+            <h4 style="font-size: 1.08rem; font-weight: 800; color: #FF6B1A; margin-bottom: 6px;">중추 식욕 억제 및 포만감 유지</h4>
+            <p style="font-size: 0.94rem; color: var(--text-secondary);">
+              뇌의 식욕 중추에 직접 작용해 배고픔 신호를 줄이고 위 배출 속도를 늦춰 적은 식사량으로도 포만감을 오래 유지합니다.
+            </p>
+          </div>
+
+          <div class="kpi-row-3">
+            <div class="kpi-mini-card">
+              <div class="val">22.5%</div>
+              <div class="lbl">강력한 체중 감량</div>
+              <div class="sub">최고 용량 72주 투여 기준</div>
+            </div>
+            <div class="kpi-mini-card">
+              <div class="val">2.0~2.4%</div>
+              <div class="lbl">당화혈색소 개선</div>
+              <div class="sub">평균 혈당 수치 강하</div>
+            </div>
+            <div class="kpi-mini-card">
+              <div class="val">대사 정상화</div>
+              <div class="lbl">인슐린 저항성 개선</div>
+              <div class="sub">지방간 수치 동반 호전</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Market Share & Wegovy Comparison (Archetype 4) -->
+    <section class="section reveal" id="market">
+      <div class="section-header">
+        <div>
+          <div class="section-badge-row">
+            <span class="section-icon-badge">02</span>
+            <span class="section-kicker">Market Impact &amp; Benchmark</span>
+          </div>
+          <h2 class="section-title">국내 시장 파급력 &amp; 경쟁 약제(위고비) 비교</h2>
+        </div>
+        <p class="section-desc">출시 8개월 만에 누적 매출 5,400억 원을 돌파하며 국내 주사형 비만치료제 시장의 78%를 점유했습니다.</p>
+      </div>
+
+      <div class="market-grid">
+        <div class="frosted-card donut-wrap">
+          <div class="donut-svg-box">
+            <svg viewBox="0 0 220 220" width="220" height="220" aria-label="국내 시장 점유율 78% 도넛 차트">
+              <defs>
+                <linearGradient id="orangeDonutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FF6B1A" />
+                  <stop offset="100%" stop-color="#FF9E2C" />
+                </linearGradient>
+              </defs>
+              <circle cx="110" cy="110" r="84" fill="none" stroke="#ECEFF4" stroke-width="24" />
+              <circle
+                id="marketDonutCircle"
+                cx="110" cy="110" r="84"
+                fill="none"
+                stroke="url(#orangeDonutGrad)"
+                stroke-width="24"
+                stroke-linecap="round"
+                stroke-dasharray="527.78"
+                stroke-dashoffset="527.78"
+                transform="rotate(-90 110 110)"
+                style="transition: stroke-dashoffset 1.2s cubic-bezier(0.22, 1, 0.36, 1);"
+              />
+            </svg>
+            <div class="donut-center">
+              <span class="big">78%</span>
+              <span class="small">국내 시장 점유율</span>
+            </div>
+          </div>
+
+          <div class="kpi-row-3" style="width: 100%;">
+            <div class="kpi-mini-card">
+              <div class="val">5,400억+</div>
+              <div class="lbl">출시 8개월 매출</div>
+            </div>
+            <div class="kpi-mini-card">
+              <div class="val">3배+</div>
+              <div class="lbl">경쟁사 분기 격차</div>
+            </div>
+            <div class="kpi-mini-card">
+              <div class="val">22%</div>
+              <div class="lbl">기타 경쟁 약제</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="frosted-card">
+          <h3 style="font-size: 1.18rem; font-weight: 800; margin-bottom: 12px;">임상 효능 이중 막대 비교</h3>
+          <div class="bar-legend">
+            <span><i class="legend-dot" style="background: #FF7A1A;"></i>마운자로 (터제파타이드)</span>
+            <span><i class="legend-dot" style="background: #2D333B;"></i>위고비 (세마글루타이드)</span>
+          </div>
+
+          <div class="bar-compare-list" id="dualBarSection">
+            <div>
+              <div class="bar-group-title">
+                <span>평균 체중 감량률</span>
+                <span style="color: #FF6B1A;">22.5% vs 14.9%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill orange" data-width="90%" style="width: 0%;"></div></div>
+              <div class="bar-track"><div class="bar-fill charcoal" data-width="60%" style="width: 0%;"></div></div>
+            </div>
+
+            <div>
+              <div class="bar-group-title">
+                <span>당화혈색소(HbA1c) 최대 감소폭</span>
+                <span style="color: #FF6B1A;">2.4% vs 1.8%</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill orange" data-width="85%" style="width: 0%;"></div></div>
+              <div class="bar-track"><div class="bar-fill charcoal" data-width="64%" style="width: 0%;"></div></div>
+            </div>
+          </div>
+
+          <div class="data-table-wrap" style="margin-top: 22px;">
+            <table class="design-table">
+              <thead>
+                <tr>
+                  <th>구분 항목</th>
+                  <th>마운자로 (터제파타이드)</th>
+                  <th>위고비 (세마글루타이드)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>작용 기전</strong></td>
+                  <td><strong>GLP-1 + GIP 이중 작용</strong></td>
+                  <td>GLP-1 단일 작용</td>
+                </tr>
+                <tr>
+                  <td><strong>체중 감량률</strong></td>
+                  <td><strong>약 22.5% (72주)</strong></td>
+                  <td>약 14.9% (68주)</td>
+                </tr>
+                <tr>
+                  <td><strong>투여 용량</strong></td>
+                  <td>주 1회 (2.5mg ~ 15mg)</td>
+                  <td>주 1회 (0.25mg ~ 2.4mg)</td>
+                </tr>
+                <tr>
+                  <td><strong>국내 비급여 약가</strong></td>
+                  <td>월 약 80~85만 원대</td>
+                  <td>월 약 75~80만 원대</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pros & Cons Split -->
+      <div class="dual-cards-2">
+        <div class="header-strip-card">
+          <div class="header-strip orange">치료적 혁신과 기회 (Opportunity)</div>
+          <div class="header-strip-body">
+            <ul class="bullet-list">
+              <li>고도비만 및 대사질환 동반 환자의 실질적 지표 개선</li>
+              <li>기존 약제 대비 우월한 체중·혈당 동시 조절 효과</li>
+              <li>국내 제약사의 차세대 비만 신약 R&amp;D 개발 가속화</li>
+            </ul>
+          </div>
+        </div>
+        <div class="header-strip-card">
+          <div class="header-strip charcoal">제도적 개선 과제 (Challenge)</div>
+          <div class="header-strip-body">
+            <ul class="bullet-list">
+              <li>월 80만 원대의 높은 비급여 약가 부담 및 해외 원정 처방 유발</li>
+              <li>미용 목적 오남용 방지 및 비만 치료 급여화 논의 필요</li>
+              <li>처방 후 추적 관찰 및 체계적 사후관리 기준 강화 요구</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03: 4-Week Stepwise Titration (Archetype 5) -->
+    <section class="section reveal" id="titration">
+      <div class="section-header">
+        <div>
+          <div class="section-badge-row">
+            <span class="section-icon-badge">03</span>
+            <span class="section-kicker">Dosage Titration Protocol</span>
+          </div>
+          <h2 class="section-title">4주 간격 단계적 용량 증량 프로토콜</h2>
+        </div>
+        <p class="section-desc">각 단계 카드를 클릭해 주차별 투여 목적과 부작용 최소화 포인트를 확인하세요.</p>
+      </div>
+
+      <div class="titration-grid" id="titrationCards">
+        <button type="button" class="step-card active" data-step="0">
+          <div class="step-num-badge">01</div>
+          <div class="step-week">1 ~ 4주차</div>
+          <div class="step-dose">2.5 mg</div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 6px;">초기 신체 적응기</p>
+          <div class="dose-bar-visual"><span style="width: 17%;"></span></div>
+        </button>
+        <button type="button" class="step-card" data-step="1">
+          <div class="step-num-badge">02</div>
+          <div class="step-week">5 ~ 8주차</div>
+          <div class="step-dose">5.0 mg</div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 6px;">초기 유지 용량 도달</p>
+          <div class="dose-bar-visual"><span style="width: 34%;"></span></div>
+        </button>
+        <button type="button" class="step-card" data-step="2">
+          <div class="step-num-badge">03</div>
+          <div class="step-week">9 ~ 12주차</div>
+          <div class="step-dose">7.5~10 mg</div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 6px;">체중 감량 가속화</p>
+          <div class="dose-bar-visual"><span style="width: 67%;"></span></div>
+        </button>
+        <button type="button" class="step-card" data-step="3">
+          <div class="step-num-badge">04</div>
+          <div class="step-week">13주차 이후</div>
+          <div class="step-dose">최대 15 mg</div>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-top: 6px;">개인별 맞춤 최대 효과</p>
+          <div class="dose-bar-visual"><span style="width: 100%;"></span></div>
+        </button>
+      </div>
+
+      <div class="step-detail-banner" id="stepDetailBanner">
+        <div>
+          <span style="font-size: 0.82rem; font-weight: 800; color: #FF6B1A;">STEP 01 · 1~4주차 (2.5mg)</span>
+          <h4 style="font-size: 1.15rem; font-weight: 800; margin: 4px 0;">초기 신체 적응기 — 위장관 부담 최소화</h4>
+          <p style="font-size: 0.92rem; color: var(--text-secondary);">
+            약물에 신체가 적응하는 시작 용량으로, 체중 감량 목적보다 구역·구토 등 위장관 이상반응을 예방하는 데 초점을 둡니다.
+          </p>
+        </div>
+        <div class="meta-pill" style="margin-bottom: 0; background: #FFFFFF;">주 1회 동일 요일 투여 권장</div>
+      </div>
+    </section>
+
+    <!-- Section 04: Side Effects & Muscle Loss / Yo-Yo Management -->
+    <section class="section reveal" id="safety">
+      <div class="section-header">
+        <div>
+          <div class="section-badge-row">
+            <span class="section-icon-badge coral">04</span>
+            <span class="section-kicker">Side Effects &amp; Body Composition</span>
+          </div>
+          <h2 class="section-title">주요 부작용 및 근손실·요요 예방 전략</h2>
+        </div>
+        <p class="section-desc">SURMOUNT-1 임상 데이터 기준 위장관 반응은 대부분 경증·일시적이며, 감량 중 근손실 방어가 핵심입니다.</p>
+      </div>
+
+      <div class="safety-grid">
+        <div class="frosted-card">
+          <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">SURMOUNT-1 위장관 이상반응 빈도</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary); margin-bottom: 20px;">
+            용량 증량기 30~40%에서 일시적 발생 · 실제 <strong>투약 중단율은 4~7%</strong> 수준
+          </p>
+          <div class="bar-compare-list">
+            <div>
+              <div class="bar-group-title"><span>구역감 (메스꺼움)</span><span style="color: #FF6B1A;">30 ~ 40%</span></div>
+              <div class="bar-track"><div class="bar-fill orange" style="width: 78%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-group-title"><span>설사</span><span style="color: #FF6B1A;">20 ~ 30%</span></div>
+              <div class="bar-track"><div class="bar-fill orange" style="width: 58%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-group-title"><span>구토 및 변비</span><span style="color: #FF6B1A;">15 ~ 25%</span></div>
+              <div class="bar-track"><div class="bar-fill orange" style="width: 45%;"></div></div>
+            </div>
+            <div>
+              <div class="bar-group-title"><span>부작용으로 인한 실제 투약 중단율</span><span style="color: #2D333B;">4 ~ 7%</span></div>
+              <div class="bar-track"><div class="bar-fill charcoal" style="width: 14%;"></div></div>
+            </div>
+          </div>
+
+          <div style="margin-top: 22px; padding: 16px; border-radius: 14px; background: #FFF1F2; border: 1px solid #FECDD3;">
+            <strong style="color: #E11D48; font-size: 0.92rem;">요요 현상 주의 (투여 중단 시)</strong>
+            <p style="font-size: 0.87rem; color: #881337; margin-top: 4px;">
+              중단 시 월평균 <strong>0.4kg</strong>의 빠른 체중 반등이 나타날 수 있으므로 약물 치료와 식이·근력 운동 교정을 반드시 병행해야 합니다.
+            </p>
+          </div>
+        </div>
+
+        <div class="frosted-card">
+          <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">근손실(25~30%) 예방 맞춤 계산기</h3>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">
+            급격한 감량 시 감량 체중의 25~30%가 근육(제지방)으로 빠질 수 있습니다. 현재 체중을 입력해 일일 권장 목표를 확인하세요.
+          </p>
+
+          <div class="calc-box">
+            <label for="weightInput" style="font-size: 0.88rem; font-weight: 800; color: var(--text-primary);">현재 체중 입력 (kg)</label>
+            <div class="calc-input-row">
+              <input type="range" id="weightRange" min="45" max="150" value="75" />
+              <input type="number" id="weightInput" min="35" max="200" value="75" />
+            </div>
+            <div class="calc-results">
+              <div class="calc-result-pill">
+                <strong id="proteinTarget">90g+</strong>
+                <span>일일 단백질 (1.2g/kg)</span>
+              </div>
+              <div class="calc-result-pill">
+                <strong>1.5~2.0L</strong>
+                <span>하루 수분 섭취</span>
+              </div>
+              <div class="calc-result-pill">
+                <strong>주 2~3회</strong>
+                <span>저항성 근력 운동</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 05: Contraindications & Emergency Signals -->
+    <section class="section reveal" id="screening">
+      <div class="section-header">
+        <div>
+          <div class="section-badge-row">
+            <span class="section-icon-badge coral">05</span>
+            <span class="section-kicker">Contraindications &amp; Emergency</span>
+          </div>
+          <h2 class="section-title">투약 금기 스크리닝 &amp; 즉시 내원 응급 신호</h2>
+        </div>
+        <p class="section-desc">해당 항목을 체크해 자가 점검을 진행하고, 응급 신호 발생 시 즉시 투약을 중단하고 내원하세요.</p>
+      </div>
+
+      <div class="frosted-card" style="margin-bottom: 24px;">
+        <div class="screening-tabs">
+          <button type="button" class="chip-btn active" data-screen-tab="contraindicated">절대 금기 (투약 불가)</button>
+          <button type="button" class="chip-btn" data-screen-tab="caution">신중 투여 (전문의 상담 필수)</button>
+        </div>
+
+        <div class="screening-card-grid" id="screeningGrid">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="screening-alert-banner" id="screeningAlertBanner"></div>
+      </div>
+
+      <div class="data-table-wrap">
+        <table class="design-table">
+          <thead>
+            <tr>
+              <th class="coral-head">주요 이상 증상 (응급 신호)</th>
+              <th class="coral-head">의심 질환</th>
+              <th class="coral-head">권장 조치 사항</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>등으로 뻗치는 심한 상복부 통증</strong></td>
+              <td>급성 췌장염</td>
+              <td><strong>즉시 투약 중단 및 응급실 내원</strong></td>
+            </tr>
+            <tr>
+              <td><strong>48시간 이상 물도 못 마시는 구토</strong></td>
+              <td>중증 탈수 · 급성 신손상</td>
+              <td>수액 공급 및 처방 병원 진료</td>
+            </tr>
+            <tr>
+              <td><strong>우측 상복부 통증 및 피부 황달</strong></td>
+              <td>담석증 · 급성 담낭염</td>
+              <td>복부 초음파 검사 및 전문의 상담</td>
+            </tr>
+            <tr>
+              <td><strong>얼굴·입술 부종 및 호흡곤란</strong></td>
+              <td>아나필락시스 과민반응</td>
+              <td><strong>즉시 119 신고 및 응급 처치</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Section 06: 4 Safe Rules & PDF Download Hub -->
+    <section class="section reveal" id="rules">
+      <div class="section-header">
+        <div>
+          <div class="section-badge-row">
+            <span class="section-icon-badge">06</span>
+            <span class="section-kicker">Safe Practice &amp; Download</span>
+          </div>
+          <h2 class="section-title">안전한 투약을 위한 실천 수칙 &amp; 병용 주의</h2>
+        </div>
+      </div>
+
+      <div class="rules-grid">
+        <div class="rule-card">
+          <div class="step-num-badge">01</div>
+          <h4 style="font-weight: 800; margin-bottom: 6px;">저용량 시작</h4>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">4주 간격 2.5mg씩 단계적으로 증량하여 적응기 확보</p>
+        </div>
+        <div class="rule-card">
+          <div class="step-num-badge">02</div>
+          <h4 style="font-weight: 800; margin-bottom: 6px;">소량 다빈도 식사</h4>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">기름진 음식과 과식을 피하고 천천히 소량 섭취</p>
+        </div>
+        <div class="rule-card">
+          <div class="step-num-badge">03</div>
+          <h4 style="font-weight: 800; margin-bottom: 6px;">충분한 수분 보충</h4>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">하루 1.5~2L 물 섭취로 탈수 및 변비 예방</p>
+        </div>
+        <div class="rule-card">
+          <div class="step-num-badge">04</div>
+          <h4 style="font-weight: 800; margin-bottom: 6px;">정기 진료 점검</h4>
+          <p style="font-size: 0.88rem; color: var(--text-secondary);">임의 용량 조절 절대 금지 및 전문의 추적 관찰</p>
+        </div>
+      </div>
+
+      <div class="frosted-card compact" style="margin-bottom: 26px;">
+        <h4 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 12px; color: #FF6B1A;">생활 안전 및 병용 금기 수칙</h4>
+        <div class="dual-cards-2" style="margin-top: 0;">
+          <ul class="bullet-list">
+            <li><strong>타 약제 병용 금지:</strong> 위고비 등 다른 GLP-1 계열 약제 중복 투여 불가</li>
+            <li><strong>수술·내시경 사전 고지:</strong> 위 배출 지연으로 마취 전 투약 중단 협의 필수</li>
+          </ul>
+          <ul class="bullet-list">
+            <li><strong>경구피임약 흡수 저하:</strong> 증량 후 4주간 보조 피임법 병행 권장</li>
+            <li><strong>과음 자제:</strong> 알코올 섭취 시 췌장염 및 위장 부작용 악화</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pdf-hub-banner">
+        <div>
+          <h3>마운자로 통합요약 시각화 발표자료 (PDF)</h3>
+          <p>DESIGN.md 프레젠테이션 시스템이 적용된 10슬라이드 전체 발표자료를 다운로드하거나 바로 확인하세요.</p>
+        </div>
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-glass" id="openPdfModalBtn2">브라우저에서 바로 보기</button>
+          <a href="assets/마운자로_통합요약_시각화_발표자료.pdf" download="마운자로_통합요약_시각화_발표자료.pdf" class="btn btn-glass" style="color: #FF6B1A;">
+            PDF 다운로드
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    마운자로(Mounjaro) 임상 효과·시장 분석 및 안전 관리 인터랙티브 웹 브리핑 · DESIGN.md System Applied
+  </footer>
+
+  <!-- PDF Preview Modal -->
+  <div class="pdf-modal" id="pdfModal" role="dialog" aria-modal="true" aria-labelledby="pdfModalTitle">
+    <div class="pdf-modal-box">
+      <div class="pdf-modal-header">
+        <strong id="pdfModalTitle" style="font-size: 1rem;">마운자로_통합요약_시각화_발표자료.pdf</strong>
+        <div style="display: flex; gap: 10px;">
+          <a href="assets/마운자로_통합요약_시각화_발표자료.pdf" download="마운자로_통합요약_시각화_발표자료.pdf" class="btn btn-orange btn-sm">다운로드</a>
+          <button type="button" class="btn btn-glass btn-sm" id="closePdfModalBtn">닫기</button>
+        </div>
+      </div>
+      <iframe src="assets/마운자로_통합요약_시각화_발표자료.pdf" title="시각화 발표자료 PDF 미리보기"></iframe>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
