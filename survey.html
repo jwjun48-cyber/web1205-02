@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마운자로 투약 필요 여부 자가 설문조사</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .survey-hero {
+      margin-top: 28px;
+      padding: 40px 36px;
+      border-radius: 30px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid #FFFFFF;
+      box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .survey-layout {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 24px;
+      margin-top: 28px;
+      align-items: start;
+    }
+
+    .form-block {
+      margin-bottom: 26px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .form-block:last-child {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .block-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 14px;
+    }
+
+    .block-num {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--grad-orange);
+      color: #FFFFFF;
+      font-family: var(--font-display);
+      font-size: 0.85rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+
+    .metric-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    .metric-field {
+      background: var(--bg-canvas);
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      transition: border-color 0.2s ease;
+    }
+
+    .metric-field:focus-within {
+      border-color: #FF6B1A;
+      background: #FFFFFF;
+    }
+
+    .metric-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .metric-input-wrap {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .metric-input-wrap input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      outline: none;
+    }
+
+    .metric-input-wrap span {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .meal-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .toggle-card-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 12px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-subtle);
+      background: #FFFFFF;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: var(--font-sans);
+    }
+
+    .toggle-card-btn .meal-name {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .toggle-card-btn .toggle-pill {
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 0.78rem;
+      font-weight: 800;
+      background: #ECEFF4;
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .toggle-card-btn[aria-pressed="true"] {
+      border-color: #FF6B1A;
+      background: var(--surface-tint);
+      box-shadow: 0 8px 20px rgba(255, 107, 26, 0.12);
+    }
+
+    .toggle-card-btn[aria-pressed="true"] .toggle-pill {
+      background: var(--grad-orange);
+      color: #FFFFFF;
+    }
+
+    .alcohol-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .alcohol-btn {
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      border: 1.5px solid var(--border-subtle);
+      background: #FFFFFF;
+      font-family: var(--font-sans);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-align: center;
+    }
+
+    .alcohol-btn[aria-pressed="true"] {
+      background: var(--grad-orange);
+      color: #FFFFFF;
+      border-color: transparent;
+      box-shadow: 0 8px 18px rgba(255, 107, 26, 0.25);
+    }
+
+    .alcohol-btn.warn[aria-pressed="true"] {
+      background: var(--grad-coral-amber);
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      margin-bottom: 10px;
+    }
+
+    .switch-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .switch-toggle {
+      position: relative;
+      width: 52px;
+      height: 28px;
+      border-radius: var(--radius-pill);
+      border: none;
+      background: #CBD5E1;
+      cursor: pointer;
+      transition: background 0.22s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-toggle::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+      transition: transform 0.22s ease;
+    }
+
+    .switch-toggle[aria-pressed="true"] {
+      background: #FF6B1A;
+    }
+
+    .switch-toggle[aria-pressed="true"].danger {
+      background: var(--alert-red);
+    }
+
+    .switch-toggle[aria-pressed="true"]::after {
+      transform: translateX(24px);
+    }
+
+    /* Result Panel */
+    .result-sticky {
+      position: sticky;
+      top: 84px;
+    }
+
+    .verdict-banner {
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      color: #FFFFFF;
+      background: var(--grad-orange);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-orange);
+    }
+
+    .verdict-banner.neutral {
+      background: linear-gradient(135deg, #2D333B, #475569);
+      box-shadow: 0 12px 26px rgba(45, 51, 59, 0.22);
+    }
+
+    .verdict-banner.danger {
+      background: linear-gradient(135deg, #E11D48, #FB7185);
+      box-shadow: 0 12px 26px rgba(225, 29, 72, 0.28);
+    }
+
+    .verdict-tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.22);
+      font-size: 0.78rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .verdict-title {
+      font-size: 1.45rem;
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+
+    .verdict-desc {
+      font-size: 0.92rem;
+      opacity: 0.94;
+    }
+
+    .bmi-gauge-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .bmi-stat {
+      background: var(--surface-tint);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid rgba(255, 107, 26, 0.16);
+    }
+
+    .bmi-stat strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #FF6B1A;
+    }
+
+    .bmi-stat span {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .advice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .advice-list li {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: var(--bg-canvas);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      border-left: 3px solid #FF7A1A;
+    }
+
+    .advice-list li.warn {
+      background: #FFF1F2;
+      color: #881337;
+      border-left-color: var(--alert-red);
+    }
+
+    @media (max-width: 960px) {
+      .survey-layout {
+        grid-template-columns: 1fr;
+      }
+      .result-sticky {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .metric-inputs,
+      .meal-toggle-grid,
+      .alcohol-toggle-grid,
+      .bmi-gauge-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-canvas" aria-hidden="true">
+    <div class="sphere sphere-1"></div>
+    <div class="sphere sphere-2"></div>
+    <div class="hollow-ring ring-1"></div>
+  </div>
+
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-badge">M</span>
+        <span>마운자로 시각화 브리핑</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">발표자료 홈</a>
+        <a href="survey.html" class="active">투약 자가 설문</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html" class="btn btn-glass btn-sm">발표자료로 돌아가기</a>
+        <a href="assets/마운자로_통합요약_시각화_발표자료.pdf" download="마운자로_통합요약_시각화_발표자료.pdf" class="btn btn-orange btn-sm">발표자료 PDF</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="survey-hero">
+      <div class="meta-pill">미투약자 대상 · 체질량·식습관·음주 기반 사전 점검</div>
+      <h1 class="hero-title" style="font-size: clamp(1.8rem, 3.6vw, 2.65rem);">
+        나에게 <span>마운자로 투약</span>이 필요할까요?
+      </h1>
+      <p class="hero-subtitle" style="margin-bottom: 0;">
+        키, 현재 몸무게, 희망 체중과 식습관(아침·점심·저녁), 음주 빈도를 토글 버튼으로 체크하면<br />
+        투약 상담 필요 여부와 생활 관리 포인트를 즉시 확인할 수 있습니다.
+      </p>
+    </section>
+
+    <div class="survey-layout">
+      <!-- Left: Interactive Survey Form -->
+      <section class="frosted-card" aria-label="설문 입력 영역">
+        <!-- 1. Body Metrics -->
+        <div class="form-block">
+          <div class="block-title">
+            <span class="block-num">1</span>
+            <span>신체 정보 및 희망 체중 입력</span>
+          </div>
+          <div class="metric-inputs">
+            <div class="metric-field">
+              <label for="heightInput">키 (신장)</label>
+              <div class="metric-input-wrap">
+                <input type="number" id="heightInput" min="120" max="220" value="170" />
+                <span>cm</span>
+              </div>
+            </div>
+            <div class="metric-field">
+              <label for="weightInput">현재 몸무게</label>
+              <div class="metric-input-wrap">
+                <input type="number" id="weightInput" min="35" max="200" value="84" />
+                <span>kg</span>
+              </div>
+            </div>
+            <div class="metric-field">
+              <label for="targetWeightInput">희망 체중</label>
+              <div class="metric-input-wrap">
+                <input type="number" id="targetWeightInput" min="35" max="180" value="68" />
+                <span>kg</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Meal Habits Toggle Buttons -->
+        <div class="form-block">
+          <div class="block-title">
+            <span class="block-num">2</span>
+            <span>평소 식습관 (아침 · 점심 · 저녁 섭취 여부)</span>
+          </div>
+          <div class="meal-toggle-grid" id="mealToggles">
+            <button type="button" class="toggle-card-btn" data-meal="breakfast" aria-pressed="false">
+              <span class="meal-name">아침 식사</span>
+              <span class="toggle-pill">안 먹음</span>
+            </button>
+            <button type="button" class="toggle-card-btn" data-meal="lunch" aria-pressed="true">
+              <span class="meal-name">점심 식사</span>
+              <span class="toggle-pill">먹음</span>
+            </button>
+            <button type="button" class="toggle-card-btn" data-meal="dinner" aria-pressed="true">
+              <span class="meal-name">저녁 식사</span>
+              <span class="toggle-pill">먹음</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. Alcohol Intake Toggle Buttons -->
+        <div class="form-block">
+          <div class="block-title">
+            <span class="block-num">3</span>
+            <span>음주(술) 섭취 빈도 선택</span>
+          </div>
+          <div class="alcohol-toggle-grid" id="alcoholToggles">
+            <button type="button" class="alcohol-btn" data-alcohol="0" aria-pressed="true">주 1회 이하</button>
+            <button type="button" class="alcohol-btn" data-alcohol="2" aria-pressed="false">주 2회 이상</button>
+            <button type="button" class="alcohol-btn warn" data-alcohol="3" aria-pressed="false">주 3회 이상</button>
+            <button type="button" class="alcohol-btn warn" data-alcohol="4" aria-pressed="false">주 4회 이상</button>
+          </div>
+        </div>
+
+        <!-- 4. Medical & Contraindication Switches -->
+        <div class="form-block">
+          <div class="block-title">
+            <span class="block-num">4</span>
+            <span>건강 상태 및 금기 여부 확인</span>
+          </div>
+          <div class="switch-row">
+            <div>
+              <strong style="display: block; font-size: 0.93rem;">대사질환 동반 여부</strong>
+              <span style="font-size: 0.82rem; color: var(--text-secondary);">제2형 당뇨병, 고혈압, 고지혈증, 지방간 등 진단 이력</span>
+            </div>
+            <button type="button" class="switch-toggle" id="metabolicToggle" aria-pressed="false" aria-label="대사질환 동반 여부"></button>
+          </div>
+          <div class="switch-row">
+            <div>
+              <strong style="display: block; font-size: 0.93rem; color: var(--alert-red);">절대 금기 대상 해당 여부</strong>
+              <span style="font-size: 0.82rem; color: var(--text-secondary);">갑상선 수질암(본인·가족력), MEN2, 임신·수유부, 제1형 당뇨</span>
+            </div>
+            <button type="button" class="switch-toggle danger" id="contraToggle" aria-pressed="false" aria-label="절대 금기 대상 해당 여부"></button>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-orange" id="evaluateBtn" style="flex: 1;">결과 다시 계산하기</button>
+          <button type="button" class="btn btn-glass" id="resetBtn">초기화</button>
+        </div>
+      </section>
+
+      <!-- Right: Live Assessment Result -->
+      <aside class="frosted-card result-sticky" aria-live="polite">
+        <div class="verdict-banner" id="verdictBanner">
+          <span class="verdict-tag" id="verdictTag">전문의 상담 권장</span>
+          <h2 class="verdict-title" id="verdictTitle">투약 고려 및 전문의 상담이 권장됩니다</h2>
+          <p class="verdict-desc" id="verdictDesc">
+            현재 체질량지수(BMI)와 목표 감량 폭을 고려할 때 전문의 진료를 통해 마운자로 등 의학적 체중 관리 상담을 받아보시는 것이 좋습니다.
+          </p>
+        </div>
+
+        <div class="bmi-gauge-row">
+          <div class="bmi-stat">
+            <strong id="bmiValue">29.1</strong>
+            <span id="bmiCategory">비만 (1단계)</span>
+          </div>
+          <div class="bmi-stat">
+            <strong id="lossKg">-16.0 kg</strong>
+            <span>목표 감량 체중</span>
+          </div>
+          <div class="bmi-stat">
+            <strong id="lossPct">19.0%</strong>
+            <span>목표 감량률</span>
+          </div>
+        </div>
+
+        <h3 style="font-size: 1rem; font-weight: 800; color: var(--text-primary);">식습관 · 음주 기반 맞춤 피드백</h3>
+        <ul class="advice-list" id="adviceList"></ul>
+
+        <p style="margin-top: 18px; font-size: 0.78rem; color: var(--text-muted); line-height: 1.5;">
+          ※ 본 설문은 참고용 자가 점검 도구이며 의학적 진단을 대신하지 않습니다. 마운자로(터제파타이드)는 전문의약품이므로 반드시 의료진 진료 후 처방 여부를 결정하세요.
+        </p>
+      </aside>
+    </div>
+  </main>
+
+  <footer>
+    마운자로(Mounjaro) 투약 필요 여부 자가 설문조사 · DESIGN.md System Applied
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const heightInput = document.getElementById('heightInput');
+      const weightInput = document.getElementById('weightInput');
+      const targetWeightInput = document.getElementById('targetWeightInput');
+      const mealButtons = document.querySelectorAll('#mealToggles .toggle-card-btn');
+      const alcoholButtons = document.querySelectorAll('#alcoholToggles .alcohol-btn');
+      const metabolicToggle = document.getElementById('metabolicToggle');
+      const contraToggle = document.getElementById('contraToggle');
+
+      const verdictBanner = document.getElementById('verdictBanner');
+      const verdictTag = document.getElementById('verdictTag');
+      const verdictTitle = document.getElementById('verdictTitle');
+      const verdictDesc = document.getElementById('verdictDesc');
+      const bmiValueEl = document.getElementById('bmiValue');
+      const bmiCategoryEl = document.getElementById('bmiCategory');
+      const lossKgEl = document.getElementById('lossKg');
+      const lossPctEl = document.getElementById('lossPct');
+      const adviceList = document.getElementById('adviceList');
+
+      let alcoholFreq = 0;
+
+      const getBmiCategory = (bmi) => {
+        if (bmi < 18.5) return '저체중';
+        if (bmi < 23) return '정상 체중';
+        if (bmi < 25) return '과체중';
+        if (bmi < 30) return '비만 (1단계)';
+        if (bmi < 35) return '비만 (2단계)';
+        return '고도비만';
+      };
+
+      const evaluateSurvey = () => {
+        const hCm = Math.min(220, Math.max(120, Number(heightInput.value) || 170));
+        const wKg = Math.min(200, Math.max(35, Number(weightInput.value) || 84));
+        const tKg = Math.min(180, Math.max(35, Number(targetWeightInput.value) || 68));
+
+        const hM = hCm / 100;
+        const bmi = wKg / (hM * hM);
+        const targetBmi = tKg / (hM * hM);
+        const diffKg = wKg - tKg;
+        const diffPct = diffKg > 0 ? (diffKg / wKg) * 100 : 0;
+
+        bmiValueEl.textContent = bmi.toFixed(1);
+        bmiCategoryEl.textContent = getBmiCategory(bmi);
+        lossKgEl.textContent = diffKg > 0 ? `-${diffKg.toFixed(1)} kg` : '유지/증량';
+        lossPctEl.textContent = `${diffPct.toFixed(1)}%`;
+
+        const meals = {};
+        mealButtons.forEach((btn) => {
+          meals[btn.dataset.meal] = btn.getAttribute('aria-pressed') === 'true';
+        });
+        const mealCount = Object.values(meals).filter(Boolean).length;
+        const hasMetabolic = metabolicToggle.getAttribute('aria-pressed') === 'true';
+        const hasContra = contraToggle.getAttribute('aria-pressed') === 'true';
+
+        // Verdict logic
+        verdictBanner.className = 'verdict-banner';
+        if (hasContra) {
+          verdictBanner.classList.add('danger');
+          verdictTag.textContent = '투약 불가 · 절대 금기';
+          verdictTitle.textContent = '마운자로 투약이 금지된 대상입니다';
+          verdictDesc.textContent = '갑상선 수질암 가족력, MEN2, 임신·수유부 또는 제1형 당뇨병에 해당하는 경우 투약할 수 없으므로 반드시 비약물 관리 또는 대체 치료를 상담하세요.';
+        } else if (diffKg <= 0 || targetBmi < 18.5 && bmi < 23) {
+          verdictBanner.classList.add('neutral');
+          verdictTag.textContent = '투약 불필요';
+          verdictTitle.textContent = '현재 상태에서는 투약이 필요하지 않습니다';
+          verdictDesc.textContent = '체질량지수가 정상 범위이거나 추가 감량이 건강에 이롭지 않은 수준입니다. 균형 잡힌 식단과 근력 운동을 권장합니다.';
+        } else if (bmi >= 30 || (bmi >= 27 && hasMetabolic) || (bmi >= 25 && diffPct >= 15)) {
+          verdictTag.textContent = '적극 상담 권장';
+          verdictTitle.textContent = '전문의 투약 상담이 권장됩니다';
+          verdictDesc.textContent = '체질량지수 및 대사·감량 목표 기준으로 볼 때 마운자로(GLP-1/GIP 이중 작용제) 치료 적응증에 근접하여 전문의 진료 상담이 유익할 수 있습니다.';
+        } else if (bmi >= 25 || (bmi >= 23 && hasMetabolic)) {
+          verdictTag.textContent = '조건부 상담 고려';
+          verdictTitle.textContent = '생활습관 교정 우선 · 필요 시 전문의 상담';
+          verdictDesc.textContent = '과체중 또는 초기 비만 단계입니다. 3~6개월간의 식이·운동 교정을 먼저 시도하고, 개선이 어렵다면 전문의와 투약 여부를 상의하세요.';
+        } else {
+          verdictBanner.classList.add('neutral');
+          verdictTag.textContent = '투약 비권장';
+          verdictTitle.textContent = '약물 투약보다 생활습관 관리가 우선입니다';
+          verdictDesc.textContent = '현재 체질량지수(BMI 25 미만) 기준으로 약물 투약보다는 식습관 리듬과 운동을 통한 건강한 체중 관리가 우선 권장됩니다.';
+        }
+
+        // Personalized advice
+        const advices = [];
+        if (targetBmi < 18.5) {
+          advices.push({
+            warn: true,
+            text: `희망 체중(${tKg}kg) 기준 목표 BMI가 ${targetBmi.toFixed(1)}(저체중)입니다. 근손실과 대사 저하를 막기 위해 목표 체중을 상향 조정하는 것이 안전합니다.`
+          });
+        }
+
+        if (!meals.breakfast && (meals.lunch || meals.dinner)) {
+          advices.push({
+            warn: false,
+            text: '아침을 거르고 점심·저녁 위주로 식사하면 공복 후 혈당 스파이크 및 저녁 과식 위험이 커집니다. 소량 다빈도 식사 패턴을 권장합니다.'
+          });
+        } else if (mealCount === 3) {
+          advices.push({
+            warn: false,
+            text: '아침·점심·저녁 규칙적인 3끼 식사 패턴을 유지하고 계십니다. 투약 여부와 관계없이 단백질(체중 1kg당 1.2g) 중심 배분을 유지하세요.'
+          });
+        } else if (mealCount <= 1) {
+          advices.push({
+            warn: true,
+            text: '하루 1끼 이하의 불규칙한 식사는 근손실과 요요 현상을 유발합니다. 마운자로 투약 시에도 소량으로 나누어 규칙적으로 섭취해야 합니다.'
+          });
+        } else {
+          advices.push({
+            warn: false,
+            text: `현재 하루 ${mealCount}끼 섭취 중입니다. 기름진 음식과 야식을 줄이고 하루 1.5~2L의 수분을 충분히 보충하세요.`
+          });
+        }
+
+        if (alcoholFreq >= 3) {
+          advices.push({
+            warn: true,
+            text: `주 ${alcoholFreq}회 이상 음주 시 급성 췌장염 및 심한 위장관 부작용(구역·구토) 위험이 크게 높아집니다. 투약 전 반드시 절주·금주 계획이 선행되어야 합니다.`
+          });
+        } else if (alcoholFreq === 2) {
+          advices.push({
+            warn: true,
+            text: '주 2회 이상 음주는 체중 감량을 저해하고 위장관 부담을 높입니다. 주 1회 이하로 빈도를 줄이는 것을 권장합니다.'
+          });
+        } else {
+          advices.push({
+            warn: false,
+            text: '음주 빈도가 주 1회 이하로 양호합니다. 안전한 체중 관리 및 약물 내약성 확보에 유리한 조건입니다.'
+          });
+        }
+
+        adviceList.innerHTML = advices
+          .map((a) => `<li class="${a.warn ? 'warn' : ''}">${a.text}</li>`)
+          .join('');
+      };
+
+      // Meal toggle events
+      mealButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const next = btn.getAttribute('aria-pressed') !== 'true';
+          btn.setAttribute('aria-pressed', String(next));
+          btn.querySelector('.toggle-pill').textContent = next ? '먹음' : '안 먹음';
+          evaluateSurvey();
+        });
+      });
+
+      // Alcohol toggle events
+      alcoholButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          alcoholButtons.forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          alcoholFreq = parseInt(btn.dataset.alcohol, 10);
+          evaluateSurvey();
+        });
+      });
+
+      // Switch toggles
+      [metabolicToggle, contraToggle].forEach((sw) => {
+        sw.addEventListener('click', () => {
+          const next = sw.getAttribute('aria-pressed') !== 'true';
+          sw.setAttribute('aria-pressed', String(next));
+          evaluateSurvey();
+        });
+      });
+
+      [heightInput, weightInput, targetWeightInput].forEach((inp) => {
+        inp.addEventListener('input', evaluateSurvey);
+      });
+
+      document.getElementById('evaluateBtn').addEventListener('click', evaluateSurvey);
+
+      document.getElementById('resetBtn').addEventListener('click', () => {
+        heightInput.value = 170;
+        weightInput.value = 84;
+        targetWeightInput.value = 68;
+        mealButtons.forEach((btn) => {
+          const isDefault = btn.dataset.meal !== 'breakfast';
+          btn.setAttribute('aria-pressed', String(isDefault));
+          btn.querySelector('.toggle-pill').textContent = isDefault ? '먹음' : '안 먹음';
+        });
+        alcoholButtons.forEach((btn, idx) => {
+          btn.setAttribute('aria-pressed', String(idx === 0));
+        });
+        alcoholFreq = 0;
+        metabolicToggle.setAttribute('aria-pressed', 'false');
+        contraToggle.setAttribute('aria-pressed', 'false');
+        evaluateSurvey();
+      });
+
+      evaluateSurvey();
+    });
+  </script>
+</body>
+</html>
