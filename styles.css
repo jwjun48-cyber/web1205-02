@@ -196,6 +196,68 @@ body {
   background: var(--surface-tint);
 }
 
+.page-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: rgba(30, 36, 43, 0.05);
+  border: 1px solid var(--border-subtle);
+}
+
+.page-menu a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 7px 16px;
+  border-radius: var(--radius-pill);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.page-menu a:hover {
+  color: #FF6B1A;
+}
+
+.page-menu a.active {
+  background: var(--grad-orange);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px rgba(255, 107, 26, 0.28);
+}
+
+.sub-nav {
+  border-top: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.sub-nav-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 6px 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.sub-nav-inner a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.sub-nav-inner a:hover {
+  color: #FF6B1A;
+  background: var(--surface-tint);
+}
+
 .nav-actions {
   display: flex;
   align-items: center;
