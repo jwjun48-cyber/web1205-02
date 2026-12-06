@@ -12,6 +12,7 @@
   <!-- SheetJS & Chart.js CDNs -->
   <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="sample-excel.js"></script>
   <style>
     .dash-hero {
       margin-top: 24px;
@@ -615,8 +616,8 @@
         };
       };
 
-      const parseWorkbook = (arrayBuffer, fileName) => {
-        const wb = XLSX.read(arrayBuffer, { type: 'array' });
+      const parseWorkbook = (data, fileName, readType = 'array') => {
+        const wb = XLSX.read(data, { type: readType });
         let targetRows = [];
         let usedSheet = wb.SheetNames[0];
 
@@ -972,13 +973,24 @@
       });
 
       const loadSampleExcel = async () => {
-        try {
-          const res = await fetch('assets/대한민국_마운자로_투약자 현황.xlsx');
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const buf = await res.arrayBuffer();
-          parseWorkbook(buf, '대한민국_마운자로_투약자 현황.xlsx');
-        } catch (err) {
-          fileStatusText.textContent = '로컬 파일 직접 열기(file://) 환경에서는 상단 "엑셀 파일 선택" 버튼으로 파일을 직접 선택해주세요.';
+        const sampleName = '대한민국_마운자로_투약자 현황.xlsx';
+        const candidates = [sampleName, `assets/${sampleName}`];
+        for (const url of candidates) {
+          try {
+            const res = await fetch(url);
+            if (res.ok) {
+              const buf = await res.arrayBuffer();
+              parseWorkbook(buf, sampleName, 'array');
+              return;
+            }
+          } catch (_) {
+            // Fallback below for file:// CORS environments
+          }
+        }
+        if (window.SAMPLE_EXCEL_BASE64) {
+          parseWorkbook(window.SAMPLE_EXCEL_BASE64, sampleName, 'base64');
+        } else {
+          fileStatusText.textContent = '샘플 파일을 불러오지 못했습니다. "엑셀 파일 선택" 버튼으로 직접 선택해주세요.';
         }
       };
 
@@ -1011,10 +1023,8 @@
         renderAll();
       });
 
-      // Auto-load sample when served via HTTP
-      if (window.location.protocol.startsWith('http')) {
-        loadSampleExcel();
-      }
+      // Auto-load sample on page load (works on both http:// and file://)
+      loadSampleExcel();
     });
   </script>
 </body>
